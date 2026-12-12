@@ -1,4 +1,4 @@
-# CycloneSheild — Cyclone Risk & Response Prototype
+# CycloneShield — Cyclone Risk & Response Prototype
 
 An end-to-end prototype for reviewing a cyclone forecast against a real incident. The Fani case
 starts from pre-landfall track inputs, estimates the next step with a transparent linear trend
