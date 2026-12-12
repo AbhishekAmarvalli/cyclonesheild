@@ -287,3 +287,7 @@ Accessibility decisions baked in (verified by the smoke test):
 * **SVG icons only** — no emoji as icons anywhere (map pins included)
 * `prefers-reduced-motion` disables the cyclone spin, pulses and transitions
 * priority bands are never colour-only: each carries a `P1…P4` label and a written reason
+
+## License
+
+MIT - see [LICENSE](./LICENSE).
