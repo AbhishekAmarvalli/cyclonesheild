@@ -505,10 +505,11 @@ export function runAnalysis(
   assets: Asset[],
   stepIndex: number,
 ): AnalysisRun {
+  const index = clamp(stepIndex, 0, scenario.track.length - 1);
   const { hazards, storm, surgeReachKm, surgeProximity } = buildHazards(
     district,
     scenario,
-    stepIndex,
+    index,
   );
 
   const rows: AssetRow[] = [];
@@ -546,7 +547,7 @@ export function runAnalysis(
   return {
     district,
     scenario,
-    stepIndex,
+    stepIndex: index,
     storm,
     hazards,
     surgeReachKm,

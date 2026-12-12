@@ -59,7 +59,8 @@ export function distToLineKm(p: Point, line: Point[]): number {
     t = Math.max(0, Math.min(1, t));
     const cx = ax + t * dx;
     const cy = ay + t * dy;
-    const d = Math.hypot(px - cx, py - cy) / 111.0;
+    // toXY already converts degrees to kilometres, so the result is km.
+    const d = Math.hypot(px - cx, py - cy);
     if (d < best) best = d;
   }
   return best;
