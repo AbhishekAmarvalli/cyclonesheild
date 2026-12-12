@@ -1,5 +1,7 @@
 # CycloneShield — Cyclone Risk & Response Prototype
 
+[![CI](https://github.com/AbhishekAmarvalli/cyclonesheild/actions/workflows/ci.yml/badge.svg)](https://github.com/AbhishekAmarvalli/cyclonesheild/actions/workflows/ci.yml)
+
 An end-to-end prototype for reviewing a cyclone forecast against a real incident. The Fani case
 starts from pre-landfall track inputs, estimates the next step with a transparent linear trend
 baseline, compares it with the reported track and impacts, and screens illustrative infrastructure.
@@ -40,6 +42,21 @@ For live Weather API on Vercel, add a rotated Google Maps Platform Weather API k
 `/api/weather/*` function forwards only approved Weather API endpoints and query fields; it never
 returns or logs the key. Do not add the key to `VITE_*` variables or source files. The browser
 shows only the masked key hint requested for identification.
+
+## Tests
+
+```bash
+npm test        # 37 unit tests, no browser or network needed
+```
+
+The suite covers the deterministic logic behind the screen: geometry (ring containment,
+great-circle radius, distance to a track), IST/UTC formatting, the one-step track baseline, the
+exposure scoring bands, and the offline advisory draft. It also pins two guarantees — every
+ranked asset's band matches its documented score threshold, and the draft never claims a
+validated surge model.
+
+CI (`.github/workflows/ci.yml`) runs the tests plus the type-checked production build on every
+push and pull request.
 
 ## Credibility and safeguards
 
